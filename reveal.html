@@ -1,0 +1,68 @@
+<style>
+  :root {
+    color-scheme: light;
+    background: #fff;
+    color: #151515;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    background: #151515;
+    color: #eee;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+</style>
+
+<button id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+
+<script>
+  const root = document.documentElement;
+  const toggle = document.querySelector('#theme-toggle');
+
+  toggle.addEventListener('click', async () => {
+    const dark = root.dataset.theme !== 'dark';
+
+    const applyTheme = () => {
+      root.dataset.theme = dark ? 'dark' : 'light';
+      toggle.setAttribute('aria-pressed', String(dark));
+    };
+
+    if (!document.startViewTransition ||
+        matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      applyTheme();
+      return;
+    }
+
+    const { left, top, width, height } = toggle.getBoundingClientRect();
+    const x = left + width / 2;
+    const y = top + height / 2;
+    const radius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    const transition = document.startViewTransition(applyTheme);
+    try {
+      await transition.ready;
+    } catch {
+      return;
+    }
+
+    root.animate(
+      [
+        { clipPath: `circle(0px at ${x}px ${y}px)`, opacity: 0 },
+        { clipPath: `circle(${radius}px at ${x}px ${y}px)`, opacity: 1 }
+      ],
+      {
+        duration: 500,
+        easing: 'ease-out',
+        pseudoElement: '::view-transition-new(root)'
+      }
+    );
+  });
+</script>

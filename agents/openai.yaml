@@ -1,0 +1,4 @@
+interface:
+  display_name: "GoetiaUI"
+  short_description: "Design and user experience"
+  default_prompt: "Use $goetiaui to review the interface and verify key user journeys."
