@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glowing edge · GoetiaUI</title>
+<style id="edge">
+/* Place this section immediately after a full-width image. */
+.glowing-edge {
+  --surface: #050f0d;
+  --tint: #55f794;
+  --rise: 72;
+  --glow: 68%;
+  position: relative;
+  background: var(--surface);
+}
+.glowing-edge::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 100%;
+  height: calc(var(--rise) * clamp(1.4px, .21vw, 3px));
+  pointer-events: none;
+  --light: color-mix(in srgb, var(--tint) var(--glow), var(--surface));
+  background: linear-gradient(transparent 88%, var(--surface)),
+    radial-gradient(ellipse 57% 52% at 50% 100%,
+    var(--surface) 78%,
+    color-mix(in srgb, var(--light) 12%, var(--surface)) 89%,
+    color-mix(in srgb, var(--light) 84%, transparent) 100%,
+    color-mix(in srgb, var(--light) 42%, transparent) 113%,
+    color-mix(in srgb, var(--light) 9%, transparent) 142%,
+    transparent 175%);
+}
+</style>
+<style>
+  * {box-sizing:border-box}
+  body {margin:0; color-scheme:dark; color:#f2f9f5; background:#050f0d; font:16px/1.5 Inter,system-ui,sans-serif}
+  header {height:clamp(440px,47vw,850px); display:grid; place-items:center; position:relative;
+    background:linear-gradient(#00131199,transparent 28%,transparent 72%,#00100f60),url(assets/aurora.webp) center 68%/cover}
+  .bar,.controls,.actions,label,.brand,button {display:flex;align-items:center;gap:12px}
+  .bar {position:absolute;inset:clamp(16px,2.5vw,44px) 5% auto; justify-content:space-between}
+  .brand {font:26px Georgia,serif;letter-spacing:-1px; gap:9px}
+  .bar label {font-size:14px;font-weight:500;min-height:44px;cursor:pointer}
+  input,button {cursor:pointer; margin:0; accent-color:#88efb7}
+  input[type=checkbox] {appearance:none;width:44px;height:25px;background:#445653;border-radius:20px;border:1px solid #ffffff80;padding:3px}
+  input[type=checkbox]::before {content:"";display:block;width:17px;height:17px;background:white;border-radius:50%}
+  input:checked {background:#a3f0bd}
+  input:checked::before {margin-inline-start:auto;background:#092018}
+  .title {text-align:center;margin-block-end:10%;text-shadow:0 2px 30px #001a16}
+  h1,h2 {font-family:"Baskerville Old Face",Baskerville,Georgia,serif;font-weight:400;margin:0;letter-spacing:-.045em}
+  h1 {font-size:clamp(72px,13vw,232px);line-height:.98}
+  .title p {margin:12px 0 0;font-size:clamp(15px,1.25vw,21px);letter-spacing:.04em}
+  h2 {font-size:clamp(44px,4.4vw,78px);line-height:1.1}
+  .controls {width:min(88%,1080px);margin:auto;justify-content:space-between;padding:clamp(28px,3.6vw,64px) 0 60px;gap:32px}
+  .actions {margin-top:24px}
+  button {border:0;min-height:44px;border-radius:30px;font:600 14px system-ui;padding:0 20px;background:#a3f0bd;color:#092018;gap:8px}
+  button:hover {background:#ceffda}
+  button[type=reset] {background:none;color:#deebe4}
+  button[type=reset]:hover {text-decoration:underline}
+  fieldset {border:0;margin:0;padding:0;min-width:0;width:48%}
+  fieldset label {display:grid;grid-template-columns:7em 1fr 4em;min-height:50px;font-size:15px}
+  fieldset label+label {border-top:1px solid #ffffff1d}
+  input[type=range] {width:100%;min-width:0;height:44px}
+  input[type=color] {width:100%;height:32px;background:transparent;border:0;padding:5px 0}
+  input::-webkit-color-swatch {border:0;border-radius:8px}
+  fieldset span {text-align:end;font:14px/1.2 ui-monospace,Consolas,monospace;color:#d1e3dc}
+  :focus-visible {outline:3px solid white;outline-offset:3px}
+  body:has(#effect:not(:checked)) .glowing-edge::before {display:none}
+  textarea {display:block;background:#0d2420;color:white;max-width:88%;margin:0 auto 40px}
+  @media(max-width:780px) {
+    .controls {display:grid;gap:18px}
+    fieldset {width:100%}
+    .title {margin-block-end:22%}
+    h1 {font-size:22vw}
+    header {height:clamp(375px,55svh,560px);background-position:66% center}
+    .bar label {gap:7px}
+    .brand {font-size:22px;gap:5px}
+    .actions {margin-top:14px}
+    fieldset label {font-size:14px;grid-template-columns:6em 1fr 4em;gap:9px}
+  }
+</style>
+<header>
+  <div class="bar">
+    <div class="brand">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+        <ellipse id="loop" cx="16" cy="12" rx="6.4" ry="11"/>
+        <use href="#loop" transform="rotate(120 16 16)"/>
+        <use href="#loop" transform="rotate(240 16 16)"/>
+      </svg>GoetiaUI
+    </div>
+    <label>Show effect <input id="effect" type="checkbox" checked></label>
+  </div>
+  <div class="title"><h1>Aurora</h1><p>Lofoten, Norway</p></div>
+</header>
+<main class="glowing-edge">
+  <form class="controls">
+    <div>
+      <h2>Glowing edge</h2>
+      <div class="actions">
+        <button type="button" id="copy">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M4 13H3a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h8a1 1 0 0 1 1 1v1"/></svg>
+          <span aria-live="polite">Copy CSS</span>
+        </button>
+        <button type="reset">Reset</button>
+      </div>
+    </div>
+    <fieldset aria-label="Edge settings">
+      <label>Curve <input id="rise" type="range" min="12" max="100" value="72"><span aria-hidden="true">72%</span></label>
+      <label>Glow <input id="glow" type="range" min="0" max="100" value="68"><span aria-hidden="true">68%</span></label>
+      <label>Tint <input id="tint" type="color" value="#55f794"><span aria-hidden="true">#55f794</span></label>
+    </fieldset>
+  </form>
+</main>
+<script>
+  const form = document.querySelector('form');
+  const edge = document.querySelector('#edge');
+  const initial = edge.textContent.trim();
+  const toggle = document.querySelector('#effect');
+  const caption = document.querySelector('#copy span');
+  function render() {
+    toggle.checked = true;
+    let css = initial;
+    for (const input of form.querySelectorAll('input')) {
+      input.nextElementSibling.textContent = input.value + (input.type === 'range' ? '%' : '');
+      css = css.replace('--'+input.id+': '+input.defaultValue, '--'+input.id+': '+input.value);
+    }
+    edge.textContent = css;
+    caption.textContent = 'Copy CSS';
+    document.querySelector('textarea')?.remove();
+  }
+  form.oninput = render;
+  form.onreset = () => requestAnimationFrame(render);
+  document.querySelector('#copy').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(edge.textContent.trim());
+      caption.textContent = 'Copied';
+    } catch {
+      const code = document.querySelector('textarea') || document.createElement('textarea');
+      code.setAttribute('aria-label','CSS to copy');
+      code.rows = 12;
+      code.cols = 70;
+      code.value = edge.textContent.trim();
+      document.querySelector('main').append(code);
+      code.select();
+      code.focus();
+      caption.textContent = 'Select CSS';
+    }
+  };
+</script>
+</html>

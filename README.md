@@ -17,6 +17,16 @@
   <a href="./SKILL.md"><img width="124" src="./assets/read.png" alt="Read skill instructions"></a>
 </p>
 
+## Glowing edge
+
+<a href="./glowing-edge.html"><img width="100%" src="./assets/glowing-edge.webp" alt="A soft green curve blends the northern lights into the next section of a page"></a>
+
+Open [glowing-edge.html](./glowing-edge.html) from your local copy. Toggle **Show effect** to compare the straight and curved edges. Adjust the curve, glow and tint, then choose **Copy CSS**. The example uses an AI-generated landscape and runs offline.
+
+Add `class="glowing-edge"` to the section immediately after your image. Set `--surface` to its background color and `--tint` to a color from the photo. The effect uses CSS alone.
+
+For navigation, cards and scrolling, see the [five website details](./SKILL.md#website-details).
+
 ## Cancel a booking and try again
 
 A customer books a time, cancels, then tries again. Check whether the selected date survives, focus returns to the right control and the layout still works in Arabic.

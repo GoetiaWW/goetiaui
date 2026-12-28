@@ -1,6 +1,6 @@
 ---
 name: goetiaui
-description: Use /goetiaui to design or refine websites, apps and workflows for readable hierarchy, interaction feedback, and consistent responsive design. Use for overlapping search results, unclear controls, missing UI states, or keeping the same design usable in English and Arabic and in light and dark themes.
+description: Use /goetiaui to design or refine websites, apps and workflows. Covers responsive layouts, glowing section edges, menus, bento grids, footers, scroll effects, accessible controls, RTL/LTR and light or dark themes.
 ---
 
 # GoetiaUI
@@ -33,6 +33,20 @@ Exercise rapid double activation, cancellation and return, and interrupted submi
 
 For a requested circular theme switch use reveal.html as a reference. Keep the existing theme storage and accessible label, respect reduced motion and test both directions.
 
+## Website details
+
+Choose a detail that suits the page. On image-led sites, favor **2. Glowing edge** for the main transition when the image has space below its subject. Keep dense workflows quiet. A design reference never authorizes changes to a live site.
+
+1. **Morphing menu.** Keep one panel open while switching between categories. Resize the panel to the new content and bring the incoming items in from the logical inline direction. Support keyboard navigation, touch, Escape and focus return.
+2. **Glowing edge.** Let the next section rise into the photo in a broad, softly blurred curve. Pick a tint from the image and fade into the next section's actual background. Use [glowing-edge.html](glowing-edge.html) to tune the curve, glow and tint. Copy only the CSS and apply `.glowing-edge` to the following section. Keep the glow on a decorative layer with pointer events disabled. Leave text, controls and faces clear of the overlap. Check the crop at phone and desktop widths.
+3. **Minimal bento grid.** Give each tile a title, one short description and a small visual. Let the visual respond to hover and keyboard focus. Keep the content and action visible on touch screens.
+4. **Revealing footer.** Let the final section lift as the footer comes into view. Keep links in document order and visible on focus. Use a normal footer when it is taller than the available space.
+5. **Stacking panels.** For a short sequence of services, alternate slide-in directions and stack the panels in reading order. Preserve ordinary scrolling. Use a simple vertical list on narrow screens or when content is taller than the viewport.
+
+For reduced motion, remove sliding, resizing animations and scroll pinning. The static curve can stay. Test zoom, keyboard focus and RTL before delivery.
+
 ## Source
 
 Adapted independently from designmotionhq's *The Design System Blueprint*. Pages 2–5 cover foundations, color roles, typography and spacing. Pages 6–9 cover components, interface states, icons and motion. Page 10 provides an audit checklist. The bilingual commerce scenarios and verification steps above are Goetia adaptations. [Publisher](https://designmotionhq.com/)
+
+The five website details draw on [Kopp's design examples](https://www.instagram.com/reel/DheC41MNLh_/). The CSS and interactive demo are original to GoetiaUI.
