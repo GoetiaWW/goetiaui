@@ -8,14 +8,22 @@
 </p>
 
 <p align="center">
-  <strong>Follow one task across screens and languages.</strong><br>
-  Check layout, focus and recovery with a keyboard, a mouse or a touch screen.
+  <strong>Choose the details before the design changes.</strong><br>
+  Compare five examples, then check the result on a phone and desktop.
 </p>
 
 <p align="center">
   <a href="#install"><img width="124" src="./assets/install.png" alt="Install GoetiaUI"></a>
   <a href="./SKILL.md"><img width="124" src="./assets/read.png" alt="Read skill instructions"></a>
 </p>
+
+## Choose a website detail
+
+GoetiaUI shows these five pictures before design work and waits for your choice. Pick one number, combine several, or say **none**. You can also include your selection in the request.
+
+![1. Morphing menu, 2. Glowing edge, 3. Minimal bento grid, 4. Revealing footer, 5. Stacking panels](assets/website-details.webp)
+
+Open [website-details.html](./website-details.html) from your local copy. Tap a picture or focus it and press Enter to play the effect. With reduced motion enabled, the previews stay still.
 
 ## Glowing edge
 
@@ -44,8 +52,8 @@ git clone https://github.com/GoetiaWW/goetiaui.git "$HOME/.agents/skills/goetiau
 ```
 
 ```text
-$goetiaui Review the booking flow at 320px and 1440px in English and Arabic.
-Try a double tap, cancel and retry. Report issues without editing.
+$goetiaui Show me the five pictures for my booking page.
+Wait for my choice before changing the design.
 ```
 
 ### Claude Code
@@ -55,8 +63,8 @@ git clone https://github.com/GoetiaWW/goetiaui.git "$HOME/.claude/skills/goetiau
 ```
 
 ```text
-/goetiaui Review the booking flow at 320px and 1440px in English and Arabic.
-Try a double tap, cancel and retry. Report issues without editing.
+/goetiaui Show me the five pictures for my booking page.
+Wait for my choice before changing the design.
 ```
 
 ### Other assistants

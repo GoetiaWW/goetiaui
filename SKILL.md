@@ -1,9 +1,25 @@
 ---
 name: goetiaui
-description: Use /goetiaui to design or refine websites, apps and workflows. Covers responsive layouts, glowing section edges, menus, bento grids, footers, scroll effects, accessible controls, RTL/LTR and light or dark themes.
+description: Use /goetiaui to design or refine websites, apps and workflows. Show all five picture examples and get the user's choice before design work. Covers responsive layouts, accessible controls, RTL/LTR and light or dark themes.
 ---
 
 # GoetiaUI
+
+## Show the choices first
+
+Every time GoetiaUI is invoked, show the [numbered picture sheet](assets/website-details.webp) inline before proposing or applying a design. Resolve it from this skill's folder. If local images cannot be displayed, use the [public image](https://raw.githubusercontent.com/GoetiaWW/goetiaui/main/assets/website-details.webp). Also offer [playable examples](website-details.html). Keep the pictures together and use this order.
+
+1. Morphing menu
+2. Glowing edge
+3. Minimal bento grid
+4. Revealing footer
+5. Stacking panels
+
+Ask **Which would you like for this page? Choose one or more numbers, or “none” to keep the current style.** Then stop and wait. Do not write a design prompt, edit the site or apply an effect until the user chooses. Never preselect an option based on favorites, earlier projects or silence.
+
+An explicit choice for this design in the current request counts. Show the sheet, acknowledge the choice and continue without asking twice. On a follow-up, keep the choice for that same design. Use only the selected effects. For a review-only request, show the sheet and give the review without making changes.
+
+## Understand the task
 
 Start with the task people came to do. For an invoice, can the cashier find the right variant, check its quantity and total, and issue the correct copy? For supplier sync, can staff tell when a check finished, which items changed and what needs review? Follow the workflow named by the user. If they ask for a review, report what you can verify and leave their site as you found it.
 
@@ -35,7 +51,7 @@ For a requested circular theme switch use reveal.html as a reference. Keep the e
 
 ## Website details
 
-Choose a detail that suits the page. On image-led sites, favor **2. Glowing edge** for the main transition when the image has space below its subject. Keep dense workflows quiet. A design reference never authorizes changes to a live site.
+Use these notes after the user chooses. For a glowing edge, leave space below the image subject. Keep dense workflows quiet. A design reference never authorizes changes to a live site.
 
 1. **Morphing menu.** Keep one panel open while switching between categories. Resize the panel to the new content and bring the incoming items in from the logical inline direction. Support keyboard navigation, touch, Escape and focus return.
 2. **Glowing edge.** Let the next section rise into the photo in a broad, softly blurred curve. Pick a tint from the image and fade into the next section's actual background. Use [glowing-edge.html](glowing-edge.html) to tune the curve, glow and tint. Copy only the CSS and apply `.glowing-edge` to the following section. Keep the glow on a decorative layer with pointer events disabled. Leave text, controls and faces clear of the overlap. Check the crop at phone and desktop widths.
