@@ -7,34 +7,45 @@
 
   :root[data-theme="dark"] {
     color-scheme: dark;
-    background: #151515;
     color: #eee;
   }
 
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none;
-    mix-blend-mode: normal;
+  #dark-surface {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: #151515;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  :root[data-theme="dark"] #dark-surface {
+    opacity: 1;
   }
 </style>
 
+<div id="dark-surface" aria-hidden="true"></div>
 <button id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
 
 <script>
   const root = document.documentElement;
   const toggle = document.querySelector('#theme-toggle');
 
-  toggle.addEventListener('click', async () => {
+  const surface = document.querySelector('#dark-surface');
+  let reveal;
+
+  toggle.addEventListener('click', () => {
     const dark = root.dataset.theme !== 'dark';
+    root.dataset.theme = dark ? 'dark' : 'light';
+    toggle.setAttribute('aria-pressed', String(dark));
 
-    const applyTheme = () => {
-      root.dataset.theme = dark ? 'dark' : 'light';
-      toggle.setAttribute('aria-pressed', String(dark));
-    };
+    if (!surface.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      reveal?.cancel();
+      return;
+    }
 
-    if (!document.startViewTransition ||
-        matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      applyTheme();
+    if (reveal?.playState === 'running') {
+      reveal.reverse();
       return;
     }
 
@@ -46,14 +57,7 @@
       Math.max(y, window.innerHeight - y)
     );
 
-    const transition = document.startViewTransition(applyTheme);
-    try {
-      await transition.ready;
-    } catch {
-      return;
-    }
-
-    root.animate(
+    reveal = surface.animate(
       [
         { clipPath: `circle(0px at ${x}px ${y}px)`, opacity: 0 },
         { clipPath: `circle(${radius}px at ${x}px ${y}px)`, opacity: 1 }
@@ -61,7 +65,7 @@
       {
         duration: 500,
         easing: 'ease-out',
-        pseudoElement: '::view-transition-new(root)'
+        direction: dark ? 'normal' : 'reverse'
       }
     );
   });
