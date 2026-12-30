@@ -130,15 +130,17 @@
   form.oninput = render;
   form.onreset = () => requestAnimationFrame(render);
   document.querySelector('#copy').onclick = async () => {
+    const css = edge.textContent.trim();
     try {
-      await navigator.clipboard.writeText(edge.textContent.trim());
-      caption.textContent = 'Copied';
+      await navigator.clipboard.writeText(css);
+      if (css === edge.textContent.trim()) caption.textContent = 'Copied';
     } catch {
+      if (css !== edge.textContent.trim()) return;
       const code = document.querySelector('textarea') || document.createElement('textarea');
       code.setAttribute('aria-label','CSS to copy');
       code.rows = 12;
       code.cols = 70;
-      code.value = edge.textContent.trim();
+      code.value = css;
       document.querySelector('main').append(code);
       code.select();
       code.focus();
