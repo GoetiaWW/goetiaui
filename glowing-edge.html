@@ -45,6 +45,9 @@
   input[type=checkbox]::before {content:"";display:block;width:17px;height:17px;background:white;border-radius:50%}
   input:checked {background:#a3f0bd}
   input:checked::before {margin-inline-start:auto;background:#092018}
+  @media (forced-colors: active) {
+    input[type=checkbox]::before {background:CanvasText;forced-color-adjust:none}
+  }
   .title {text-align:center;margin-block-end:10%;text-shadow:0 2px 30px #001a16}
   h1,h2 {font-family:"Baskerville Old Face",Baskerville,Georgia,serif;font-weight:400;margin:0;letter-spacing:-.045em}
   h1 {font-size:clamp(72px,13vw,232px);line-height:.98}
